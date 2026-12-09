@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>راهنمای اهرم‌بندی ترمز واگن‌های باری</title>
+  <style>
+    :root {
+      --bg: #0f0a1e;
+      --card: #1a1230;
+      --card-light: #241942;
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --accent: #c084fc;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: rgba(139, 92, 246, 0.25);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 85px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #2e1065 0%, #4c1d95 50%, #1e1b4b 100%);
+      padding: 20px 16px 18px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .badge {
+      background: rgba(139, 92, 246, 0.3);
+      border: 1px solid var(--accent);
+      color: #e9d5ff;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(15, 10, 30, 0.75);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 38px 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Main Container */
+    .container {
+      padding: 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .list-item {
+      background: var(--card-light);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border-right: 3px solid var(--primary);
+      font-size: 0.88rem;
+    }
+
+    .list-item strong {
+      color: #e9d5ff;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .part-chip {
+      background: var(--card-light);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      text-align: center;
+      color: #e5e7eb;
+    }
+
+    /* Comparison & Tables */
+    .metric-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .metric-box {
+      background: var(--card-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--success);
+      margin: 4px 0;
+    }
+
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin-top: 8px;
+      background: var(--card-light);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 8px 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(139, 92, 246, 0.25);
+      color: #e9d5ff;
+    }
+
+    /* Interactive Selector */
+    select {
+      width: 100%;
+      background: var(--card-light);
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .calc-result {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    /* Challenge Reveal */
+    .reveal-btn {
+      width: 100%;
+      background: linear-gradient(90deg, var(--primary), #6d28d9);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 12px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    /* Sticky Bottom PDF Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 10, 30, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 200;
+    }
+
+    .pdf-btn {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35);
+    }
+
+    .hidden-search {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-top">
+      <h1>🚆 اهرم‌بندی ترمز واگن‌های باری</h1>
+      <span class="badge">@seir_harekat</span>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="جستجو در اجزا، رگلاژ، بوژی روسی/اروپایی..." onkeyup="filterContent()" />
+    </div>
+  </div>
+
+  <div class="tabs" id="tabBar">
+    <button class="tab-btn active" onclick="openTab('tab1', this)">۱. وظایف و اجزا</button>
+    <button class="tab-btn" onclick="openTab('tab2', this)">۲. بوژی اروپایی و روسی</button>
+    <button class="tab-btn" onclick="openTab('tab3', this)">۳. رگلاژ و فاصله کفشک</button>
+    <button class="tab-btn" onclick="openTab('tab4', this)">۴. باردار/خالی و کفشک</button>
+    <button class="tab-btn" onclick="openTab('tab5', this)">۵. راندمان و چالش</button>
+  </div>
+
+  <div class="container" id="mainContainer">
+
+    <!-- بخش ۱: وظایف و اجزا -->
+    <div id="tab1" class="section active">
+      <div class="card searchable">
+        <div class="card-title">⚙️ وظایف اصلی اهرم‌بندی ترمز</div>
+        <div class="list-item">
+          <strong>۱. انتقال نیرو و حرکت</strong>
+          توسط تمامی اجزای اهرم‌بندی از سیلندر ترمز تا کفشک‌ها انجام می‌شود.
+        </div>
+        <div class="list-item">
+          <strong>۲. تغییر جهت نیرو و حرکت</strong>
+          توسط اهرم‌ها متناسب با هندسه زیربندی واگن انجام می‌شود.
+        </div>
+        <div class="list-item">
+          <strong>۳. تغییر مقدار نیرو و حرکت</strong>
+          توسط اهرم‌ها برای تقویت نیروی سیلندر ترمز انجام می‌شود.
+        </div>
+        <div class="list-item">
+          <strong>۴. توزیع یکنواخت نیرو روی کفش‌های ترمز (در دو مرحله)</strong>
+          • مرحله اول: توزیع یکنواخت نیرو روی میله مثلث‌ها (توسط اهرم‌ها)<br>
+          • مرحله دوم: تقسیم مساوی نیرو به چرخ‌های دو طرف یک محور (توسط میله مثلث‌ها)
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">🔩 معرفی ۱۳ جزء کلیدی اهرم‌بندی</div>
+        <div class="parts-grid">
+          <div class="part-chip">شترگلو</div>
+          <div class="part-chip">میله مثلث</div>
+          <div class="part-chip">اهرم سه‌سوراخه</div>
+          <div class="part-chip">خودکار ترمز</div>
+          <div class="part-chip">میله تنظیم خودکار ترمز</div>
+          <div class="part-chip">میله کشش</div>
+          <div class="part-chip">اهرم جلویی سیلندر ترمز</div>
+          <div class="part-chip">اهرم پشتی سیلندر ترمز</div>
+          <div class="part-chip">میله رابط خالی</div>
+          <div class="part-chip">میله رابط باردار</div>
+          <div class="part-chip">کفش ترمز</div>
+          <div class="part-chip">قاب کفش ترمز</div>
+          <div class="part-chip" style="grid-column: span 2;">ترمز دستی</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- بخش ۲: بوژی اروپایی و روسی -->
+    <div id="tab2" class="section">
+      <div class="card searchable">
+        <div class="card-title">🇪🇺 اجزای اهرم‌بندی بوژی اروپایی</div>
+        <div class="list-item">
+          <strong>اجزای شاخص:</strong>
+          سینی ترمز، خودکار ترمز، شترگلو، کفش ترمز، قاب کفش ترمز، اهرم سه‌سوراخه و میله مثلث.
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">🇷🇺 اجزای اهرم‌بندی بوژی روسی (۱۰۰-۱۸)</div>
+        <div class="list-item">
+          <strong>اجزای شاخص:</strong>
+          میله مثلث، اهرم سه‌سوراخه، <b>رابط چهارسوراخه</b>، <b>میله رابط پایینی</b>، قاب کفش ترمز و کفش ترمز.
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">📐 راهنمای اندازه‌های تنظیم بوژی روسی بر اساس قطر چرخ</div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">
+          ضخامت استاندارد کفشک: <b>۶۰ ± ۴ میلی‌متر</b> | قطر متوسط: D = (D1 + D2) / 2
+        </p>
+        <select id="wheelDiameter" onchange="updateBogieTable()">
+          <option value="0">بیش از 939 میلی‌متر</option>
+          <option value="1">939 تا 923 میلی‌متر</option>
+          <option value="2">922 تا 908 میلی‌متر</option>
+          <option value="3">907 تا 884 میلی‌متر</option>
+          <option value="4">883 تا 866 میلی‌متر</option>
+          <option value="5">کمتر از 866 میلی‌متر</option>
+        </select>
+        <div class="calc-result" id="bogieCalcOutput">
+          <b>اندازه C:</b> 227 mm &nbsp;|&nbsp; <b>اندازه n:</b> 350-450 mm &nbsp;|&nbsp; <b>اندازه P:</b> 950 mm
+        </div>
+      </div>
+    </div>
+
+    <!-- بخش ۳: رگلاژ و فاصله کفشک -->
+    <div id="tab3" class="section">
+      <div class="card searchable">
+        <div class="card-title">📏 فاصله استاندارد کفش ترمز تا چرخ</div>
+        <div class="metric-row">
+          <div class="metric-box">
+            <div class="metric-lbl">سیستم ترمز کنور (اروپایی)</div>
+            <div class="metric-val">~ ۷ mm</div>
+            <div class="metric-lbl">فاصله مجاز</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">سیستم ترمز روسی</div>
+            <div class="metric-val">۵ تا ۸ mm</div>
+            <div class="metric-lbl">فاصله مجاز</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">🎯 اهمیت صحت فاصله کفشک تا چرخ</div>
+        <div class="list-item">
+          <strong>۱. اعمال نیروی کافی</strong>
+          تأمین نیروی ترمز دقیقاً برابر با مقدار طراحی‌شده روی کفش ترمزها.
+        </div>
+        <div class="list-item">
+          <strong>۲. برخورد اولیه صحیح</strong>
+          نحوه اعمال نرم و اصولی نیرو از کفش ترمز به چرخ در لحظه درگیری اولیه.
+        </div>
+        <div class="list-item">
+          <strong>۳. جلوگیری از ضربه</strong>
+          جلوگیری از کوبش و ضربه زدن کفش ترمز به سطح غلتش چرخ.
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">🛠️ ۴ روش کنترل فاصله کفش ترمز تا چرخ</div>
+        <div class="list-item"><strong>۱. کنترل کورس پیستون سیلندر ترمز</strong></div>
+        <div class="list-item"><strong>۲. کنترل فاصله A روی خودکار ترمز</strong></div>
+        <div class="list-item"><strong>۳. تناسب فاصله (a) با میزان ضخامت کفش ترمز</strong></div>
+        <div class="list-item"><strong>۴. تنظیم سوراخ اتصال اهرم سه‌سوراخه به شاسی بوژی (اروپایی و روسی)</strong></div>
+      </div>
+    </div>
+
+    <!-- بخش ۴: باردار/خالی و نوع کفشک -->
+    <div id="tab4" class="section">
+      <div class="card searchable">
+        <div class="card-title">⚖️ تنظیم اهرم‌بندی مطابق میزان بار (باردار / خالی)</div>
+        <div class="list-item">
+          <strong>سیستم باردار / خالی میله‌ای</strong>
+          در واگن‌های باری مقدار نیروی ترمز باید متناسب با وزن واگن تغییر کند. سیستم باردار/خالی میله‌ای این کار را با <b>تغییر در ضریب اهرم‌بندی</b> (تغییر نقطه اتکای میله‌های رابط خالی و باردار) انجام می‌دهد.
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">🧱 تنظیم اهرم‌بندی مطابق نوع کفش ترمز (بوژی روسی ۱۸-۱۰۰)</div>
+        <div class="list-item">
+          <strong>تفاوت کفشک چدنی و کامپوزیتی</strong>
+          به دلیل تفاوت ضریب اصطکاک کفش ترمز <b>چدنی</b> و <b>کامپوزیتی</b> با چرخ، در واگن‌های دارای بوژی ۱۸-۱۰۰ با جابه‌جایی پین <b>میله رابط اهرم‌های جلویی و پشتی سیلندر ترمز</b> (و تنظیم سوپاپ سه‌قلو) می‌توان از هر دو نوع کفشک استفاده کرد.
+        </div>
+      </div>
+    </div>
+
+    <!-- بخش ۵: راندمان و چالش -->
+    <div id="tab5" class="section">
+      <div class="card searchable">
+        <div class="card-title">📊 راندمان مکانیکی اهرم‌بندی</div>
+        <div class="metric-box" style="margin-bottom: 10px;">
+          <div class="metric-lbl">راندمان متوسط اهرم‌بندی در محاسبات</div>
+          <div class="metric-val" style="color: #c084fc;">۰.۸۳ (۸۳٪)</div>
+          <div class="metric-lbl">نسبت نیروی رسیده به کفشک به کل نیروی تولیدی سیلندر</div>
+        </div>
+        <div class="list-item" style="border-right-color: var(--warning);">
+          <strong>⚠️ هشدار افت راندمان</strong>
+          وزن اجزا و اصطکاک میان والیک‌ها و بوش‌ها بخشی از نیرو را تلف می‌کند. <b>هرگونه آلودگی در محل والیک‌ها یا عدم هم‌راستایی سوراخ‌ها</b> راندمان را به شدت کاهش می‌دهد.
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">🔎 چالش میدانی: مشکل این کفشک‌ها چیست؟</div>
+        <p style="font-size: 0.86rem; margin-bottom: 8px;">
+          در بازرسی‌های خط، کفشک‌هایی مشاهده می‌شوند که یک سر آن‌ها کاملاً ساییده و نازک شده یا دچار شکستگی، ذوب‌شدگی موضعی و سایش نامتقارن (کله‌قندی) شده‌اند. علت چیست؟
+        </p>
+        <button class="reveal-btn" onclick="toggleAnswer()">مشاهده تحلیل فنی چالش</button>
+        <div class="answer-box" id="challengeAnswer">
+          <strong>علت‌های اصلی سایش نامتقارن و خرابی کفشک:</strong><br>
+          ۱. <b>عدم رگلاژ صحیح اهرم‌بندی</b> و تنظیم نبودن فاصله اولیه کفشک تا چرخ.<br>
+          ۲. <b>توزیع غیریکنواخت نیرو</b> بین چرخ‌های یک محور یا محورهای یک بوژی به دلیل گیرپاژ والیک‌ها یا تنظیم غلط سوراخ اهرم سه‌سوراخه.<br>
+          ۳. <b>درگیری دائم (کشیدن ترمز)</b> یا لقی بیش از حد بین کفشک و قاب کفش ترمز که باعث برخورد کج کفشک با بانداژ چرخ می‌شود.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <a href="ahrom-bandi.pdf" class="pdf-btn" target="_blank">📄 مشاهده و دانلود فایل PDF جزوه (۲۵ صفحه)</a>
+  </div>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function updateBogieTable() {
+      const val = document.getElementById('wheelDiameter').value;
+      const data = [
+        "<b>اندازه C:</b> 227 mm &nbsp;|&nbsp; <b>اندازه n:</b> 350-450 mm &nbsp;|&nbsp; <b>اندازه P:</b> 950 mm",
+        "<b>اندازه C:</b> 177 mm &nbsp;|&nbsp; <b>اندازه n:</b> 350-400 mm &nbsp;|&nbsp; <b>اندازه P:</b> 1030 mm",
+        "<b>اندازه C:</b> 127 mm &nbsp;|&nbsp; <b>اندازه n:</b> 350-400 mm &nbsp;|&nbsp; <b>اندازه P:</b> 1030 mm",
+        "<b>اندازه C:</b> 227 mm &nbsp;|&nbsp; <b>اندازه n:</b> 350-450 mm &nbsp;|&nbsp; <b>اندازه P:</b> 1030 mm",
+        "<b>اندازه C:</b> 127 mm &nbsp;|&nbsp; <b>اندازه n:</b> 350-450 mm &nbsp;|&nbsp; <b>اندازه P:</b> 1110 mm",
+        "<b>اندازه C:</b> 227 یا 127 mm &nbsp;|&nbsp; <b>اندازه n:</b> 350-400 mm &nbsp;|&nbsp; <b>اندازه P:</b> 1110 mm"
+      ];
+      document.getElementById('bogieCalcOutput').innerHTML = data[val];
+    }
+
+    function toggleAnswer() {
+      const box = document.getElementById('challengeAnswer');
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function filterContent() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.searchable');
+      const sections = document.querySelectorAll('.section');
+
+      if (!q) {
+        cards.forEach(c => c.classList.remove('hidden-search'));
+        sections.forEach(s => s.classList.remove('active'));
+        document.querySelector('.tab-btn.active').click();
+        return;
+      }
+
+      sections.forEach(s => s.classList.add('active'));
+      cards.forEach(card => {
+        if (card.innerText.toLowerCase().includes(q)) {
+          card.classList.remove('hidden-search');
+        } else {
+          card.classList.add('hidden-search');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
